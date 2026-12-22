@@ -17,7 +17,7 @@ function imageFor(card){ return card.image || 'https://images.unsplash.com/photo
 function render(){
   const list = cards.filter(c => currentFilter === 'all' || c.service === currentFilter || c.service === 'both');
   $('#cards').innerHTML = list.map(c => `<article class="card" data-id="${c.id}">
-    <div class="card-photo" style="background-image:url('${imageFor(c)}')"><span class="verified">✓ Проверенный мастер</span><span class="available"><i></i> Свободен сегодня</span></div>
+    <div class="card-photo" style="background-image:url('${imageFor(c)}')"><span class="verified">✓ Карточка каталога</span><span class="available"><i></i> Заявка онлайн</span></div>
     <div class="card-body"><div class="card-top"><div><h3>${escapeHtml(c.name)}</h3><div class="district">⌖ ${escapeHtml(c.district)}</div></div><div class="rating"><span>★</span> ${Number(c.rating).toFixed(1)}</div></div>
       <p class="card-desc">${escapeHtml(c.description)}</p><div class="card-bottom"><div class="card-price">от ${Number(c.price).toLocaleString('ru-RU')} ₽ <small>· выезд</small></div><div class="card-meta"><b>${c.experience} лет</b><br />опыта</div></div>
       <div class="card-actions"><a class="button primary" href="#request">Оставить заявку <span>↗</span></a><button class="button edit-btn" data-edit="${c.id}">Изменить</button><button class="button delete-btn" data-delete="${c.id}">Удалить</button></div>
