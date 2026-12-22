@@ -36,6 +36,19 @@ function toast(text){ const el=$('#toast'); el.textContent=text; el.classList.ad
 function openEditor(card){ const f=$('#cardForm'); f.reset(); f.id.value=card.id; f.name.value=card.name; f.district.value=card.district; f.service.value=card.service; f.rating.value=card.rating; f.price.value=card.price; f.experience.value=card.experience; f.description.value=card.description; f.image.value=card.image || ''; $('#editorTitle').textContent='Редактировать карточку'; openModal('editorModal'); }
 function deleteCard(id){ if(!confirm('Удалить карточку мастера?')) return; cards=cards.filter(c=>c.id!==id); save(); render(); toast('Карточка удалена'); }
 
+function normalizePhone(value){
+  const digits = String(value).replace(/\D/g,'').replace(/^8/,'7').slice(0,11);
+  if (!digits) return '';
+  const d = digits[0] === '7' ? digits.slice(1) : digits;
+  let out = '+7';
+  if (d.length) out += ' (' + d.slice(0,3);
+  if (d.length >= 3) out += ')';
+  if (d.length > 3) out += ' ' + d.slice(3,6);
+  if (d.length > 6) out += '-' + d.slice(6,8);
+  if (d.length > 8) out += '-' + d.slice(8,10);
+  return out;
+}
+
 $('#adminEntry').addEventListener('click',()=>openModal('loginModal'));
 $$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
 $$('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
@@ -45,7 +58,23 @@ $('#addCard').addEventListener('click',()=>{ const f=$('#cardForm'); f.reset(); 
 $('#cardForm').addEventListener('submit',e=>{e.preventDefault(); const f=new FormData(e.target); const data={id:f.get('id')?Number(f.get('id')):Date.now(),name:f.get('name'),district:f.get('district'),service:f.get('service'),rating:Number(f.get('rating')),price:Number(f.get('price')),experience:Number(f.get('experience')),description:f.get('description'),image:f.get('image')}; const ix=cards.findIndex(c=>c.id===data.id); if(ix>-1) cards[ix]=data; else cards.unshift(data); save(); render(); closeModal('editorModal'); toast(ix>-1?'Карточка сохранена':'Карточка добавлена'); });
 $$('.filter').forEach(b=>b.addEventListener('click',()=>{$$('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentFilter=b.dataset.filter;render()}));
 $('#sortButton').addEventListener('click',()=>{cards.sort((a,b)=>b.rating-a.rating);save();render();toast('Сортировка обновлена')});
-$('#leadForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Спасибо! Мастер свяжется с вами в течение 10 минут.');});
-$('#loadMore').addEventListener('click',()=>toast('Новые мастера появятся после проверки заявок'));
-$('#menuToggle').addEventListener('click',()=>document.querySelector('.nav').classList.toggle('mobile-open'));
+const phoneInput = document.querySelector('#leadForm input[name="phone"]');
+phoneInput.addEventListener('input',e=>{e.target.value=normalizePhone(e.target.value)});
+$('#leadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form).entries());
+  const phoneDigits = String(data.phone || '').replace(/\D/g,'');
+  if (phoneDigits.length < 11) { toast('Проверьте номер телефона'); phoneInput.focus(); return; }
+  const leads = JSON.parse(localStorage.getItem('masterdom_leads') || '[]');
+  leads.push({...data, createdAt:new Date().toISOString(), status:'new'});
+  localStorage.setItem('masterdom_leads', JSON.stringify(leads));
+  form.reset();
+  toast('Заявка принята. Мы свяжемся с вами в рабочее время.');
+});
+$('#loadMore').addEventListener('click',()=>document.querySelector('#request').scrollIntoView({behavior:'smooth'}));
+$('#menuToggle').addEventListener('click',()=>{const nav=document.querySelector('.nav'); nav.classList.toggle('mobile-open'); $('#menuToggle').setAttribute('aria-expanded',nav.classList.contains('mobile-open'));});
+$$('.nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav').classList.remove('mobile-open')));
+$$('.service-chips a').forEach(a=>a.addEventListener('click',()=>{const value=a.dataset.service; const comment=document.querySelector('#leadForm textarea[name="comment"]'); if(comment) comment.value=value + (value.endsWith('?')?'':' — '); setTimeout(()=>document.querySelector('#request input[name="name"]').focus(),150)}));
+$$('[data-open-privacy]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openModal('privacy')}));
 render();
