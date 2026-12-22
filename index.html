@@ -3,14 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Каталог проверенных мастеров по ремонту бытовой техники в Тюмени." />
+    <meta name="description" content="Подбор мастера по ремонту стиральных машин и холодильников в Тюмени. Заявка онлайн, выезд по районам города." />
+    <meta property="og:title" content="МастерДом — ремонт техники в Тюмени" />
+    <meta property="og:description" content="Подберём мастера по ремонту бытовой техники под вашу задачу и район." />
     <title>МастерДом — ремонт техники в Тюмени</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="release.css" />
   </head>
   <body>
+    <a class="skip-link" href="#catalog">Перейти к каталогу</a>
     <div class="announcement"><span class="pulse"></span>Принимаем заявки сегодня до 22:00 <span class="announcement-sep">•</span> Выезд по Тюмени</div>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="МастерДом">
@@ -21,6 +25,7 @@
         <a href="#catalog">Каталог мастеров</a>
         <a href="#how">Как это работает</a>
         <a href="#reviews">Отзывы</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
         <a class="phone" href="tel:+73452660202">+7 (3452) 66-02-02</a>
@@ -34,7 +39,7 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-dot"></span>Локальный каталог мастеров</div>
           <h1>Техника сломалась?<br /><span>Мастер уже рядом.</span></h1>
-          <p>Подберём проверенного специалиста по ремонту стиральных машин и холодильников в Тюмени. Оставьте заявку — мастер перезвонит в течение 10 минут.</p>
+          <p>Подберём мастера по ремонту стиральных машин и холодильников в Тюмени. Опишите проблему и район — с вами свяжутся для уточнения деталей и стоимости.</p>
           <div class="hero-cta">
             <a class="button primary" href="#request">Подобрать мастера <span>↗</span></a>
             <a class="button ghost" href="#catalog">Смотреть каталог <span>↓</span></a>
@@ -45,32 +50,37 @@
           <div class="blob blob-one"></div><div class="blob blob-two"></div>
           <div class="appliance fridge"><div class="fridge-top"></div><div class="fridge-line"></div><div class="fridge-handle"></div><div class="fridge-light"></div></div>
           <div class="appliance washer"><div class="washer-panel"><span></span><span></span><span></span></div><div class="washer-door"><div class="washer-glass"></div></div></div>
-          <div class="art-label label-blue"><span>выезд</span><strong>от 30 мин</strong></div>
-          <div class="art-label label-yellow"><span class="star">★</span><strong>4.9</strong><small>рейтинг</small></div>
+          <div class="art-label label-blue"><span>заявка</span><strong>за 1 минуту</strong></div>
+          <div class="art-label label-yellow"><span class="star">✓</span><strong>рядом</strong><small>по районам Тюмени</small></div>
         </div>
       </section>
 
-      <section class="stats shell"><div><strong>12 лет</strong><span>помогаем<br />тюменцам</span></div><div><strong>1 240+</strong><span>заявок<br />закрыто</span></div><div><strong>40+</strong><span>мастеров<br />в каталоге</span></div><div><strong>10 мин</strong><span>до первого<br />звонка</span></div></section>
+      <section class="stats shell"><div><strong>1 мин</strong><span>на заполнение<br />заявки</span></div><div><strong>4 района</strong><span>выезда по<br />Тюмени</span></div><div><strong>2 услуги</strong><span>стиральные<br />машины и холодильники</span></div><div><strong>без спама</strong><span>только по<br />вашему обращению</span></div></section>
 
       <section class="catalog-section shell" id="catalog">
-        <div class="section-heading"><div><div class="eyebrow coral">МАСТЕРА В ТЮМЕНИ</div><h2>Найдите своего<br /><span>мастера</span></h2></div><div class="catalog-side"><p>Выберите специалиста по рейтингу, району и специализации. Все мастера проходят проверку перед публикацией.</p><div class="live-dot"><span></span> Сейчас онлайн: 12 мастеров</div></div></div>
+        <div class="section-heading"><div><div class="eyebrow coral">КАТАЛОГ ПО ТЮМЕНИ</div><h2>Найдите своего<br /><span>мастера</span></h2></div><div class="catalog-side"><p>Сравните специалистов по району, специализации и стоимости выезда. Перед звонком уточните цену диагностики и ремонта.</p><div class="live-dot"><span></span> Заявки принимаются онлайн</div></div></div>
         <div class="toolbar"><div class="filters"><button class="filter active" data-filter="all">Все мастера <b id="countAll">6</b></button><button class="filter" data-filter="washers">Стиральные машины <b id="countWashers">4</b></button><button class="filter" data-filter="fridges">Холодильники <b id="countFridges">3</b></button></div><button class="sort-button" id="sortButton">Сначала с высоким рейтингом <span>⌄</span></button></div>
         <div class="admin-bar" id="adminBar"><span>Режим редактирования включён</span><small>Изменения сохраняются только в этом браузере</small><button id="addCard">+ Добавить карточку</button><button id="logout">Выйти</button></div>
         <div class="cards" id="cards"></div>
         <div class="empty-state" id="emptyState">По выбранному фильтру мастера не найдены.</div>
-        <div class="catalog-foot"><span>Показываем 6 из 40+ мастеров</span><button class="load-more" id="loadMore">Показать ещё <span>↓</span></button></div>
+        <div class="catalog-foot"><span>Показаны специалисты из каталога</span><button class="load-more" id="loadMore">Нужен другой мастер? <span>→</span></button></div>
       </section>
+
+      <section class="service-strip shell" aria-label="Виды ремонта"><div class="service-intro"><div class="eyebrow coral">ПОПУЛЯРНЫЕ ЗАДАЧИ</div><h2>Опишите симптом —<br /><span>мы подскажем путь</span></h2></div><div class="service-chips"><a href="#request" data-service="Не включается">Не включается</a><a href="#request" data-service="Не сливает воду">Не сливает воду</a><a href="#request" data-service="Не морозит">Не морозит</a><a href="#request" data-service="Протекает">Протекает</a><a href="#request" data-service="Сильно шумит">Сильно шумит</a><a href="#request" data-service="Другая неисправность">Другая неисправность</a></div></section>
 
       <section class="how shell" id="how"><div class="eyebrow coral">ПРОСТО И ПОНЯТНО</div><h2>От заявки до ремонта — <span>три шага</span></h2><div class="steps"><article><b>01</b><div class="step-icon">✦</div><h3>Оставьте заявку</h3><p>Опишите проблему и удобное время для звонка. Это займёт меньше минуты.</p></article><article><b>02</b><div class="step-icon">↗</div><h3>Получите подборку</h3><p>Мы предложим подходящих мастеров рядом с вашим районом и расскажем о ценах.</p></article><article><b>03</b><div class="step-icon">✓</div><h3>Мастер приедет</h3><p>Согласуйте время, и специалист приедет с нужными инструментами и деталями.</p></article></div></section>
 
-      <section class="request shell" id="request"><div class="request-card"><div><div class="eyebrow">НУЖНА ПОМОЩЬ?</div><h2>Перезвоним<br /><span>за 10 минут</span></h2><p>Оставьте номер — подберём мастера под вашу задачу и район.</p><div class="request-note">🔒 Данные передаются только выбранному мастеру</div></div><form id="leadForm"><label>Ваше имя<input name="name" placeholder="Например, Анна" required /></label><label>Номер телефона<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required /></label><label>Что нужно починить<select name="service"><option>Стиральная машина</option><option>Холодильник</option><option>Другая техника</option></select></label><button class="button light" type="submit">Получить звонок <span>↗</span></button><small>Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</small></form></div></section>
+      <section class="request shell" id="request"><div class="request-card"><div><div class="eyebrow">НУЖНА ПОМОЩЬ?</div><h2>Оставьте заявку<br /><span>на подбор мастера</span></h2><p>Укажите телефон и пару деталей. Мы передадим обращение специалисту, который работает с вашей техникой.</p><div class="request-note">🔒 Используем данные только для обработки заявки</div></div><form id="leadForm"><label>Ваше имя<input name="name" autocomplete="name" placeholder="Например, Анна" required /></label><label>Номер телефона<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required /></label><label>Что нужно починить<select name="service"><option>Стиральная машина</option><option>Холодильник</option><option>Другая техника</option></select></label><label>Район Тюмени<select name="district"><option>Центральный</option><option>Калининский</option><option>Восточный</option><option>Ленинский</option><option>Другой район</option></select></label><label class="wide-field">Опишите проблему<textarea name="comment" rows="3" placeholder="Например, не сливает воду после стирки"></textarea></label><label class="consent wide-field"><input name="consent" type="checkbox" required /><span>Соглашаюсь на обработку персональных данных по <a href="#privacy" data-open-privacy>политике конфиденциальности</a></span></label><button class="button light" type="submit">Отправить заявку <span>↗</span></button><small>Обычно ответ поступает в рабочее время. Точную стоимость подтверждает мастер.</small></form></div></section>
 
       <section class="reviews shell" id="reviews"><div class="section-heading"><div><div class="eyebrow coral">ОТЗЫВЫ КЛИЕНТОВ</div><h2>Нас рекомендуют<br /><span>соседям и друзьям</span></h2></div><div class="review-score"><strong>4.9</strong><span>★★★★★</span><small>218 отзывов</small></div></div><div class="review-grid"><article><div class="review-meta"><div class="review-avatar">ИК</div><div><b>Ирина К.</b><small>Центральный район · вчера</small></div><span>★★★★★</span></div><p>«Стиральная машина перестала отжимать прямо перед выходными. Оставила заявку вечером, утром уже приехал Артём. Всё быстро и аккуратно.»</p></article><article><div class="review-meta"><div class="review-avatar green">АС</div><div><b>Алексей С.</b><small>Восточный район · 3 дня назад</small></div><span>★★★★★</span></div><p>«У холодильника пропала температура. Мастер нашёл причину за 15 минут, деталь была с собой. Цена совпала с предварительной.»</p></article><article><div class="review-meta"><div class="review-avatar purple">МП</div><div><b>Мария П.</b><small>Ленинский район · неделю назад</small></div><span>★★★★★</span></div><p>«Понравилось, что предложили несколько мастеров. Выбрала по отзывам и свободному времени. Сервисом довольна.»</p></article></div></section>
+      <section class="faq shell" id="faq"><div class="eyebrow coral">ЧАСТЫЕ ВОПРОСЫ</div><h2>Перед заявкой<br /><span>полезно знать</span></h2><div class="faq-list"><details><summary>Сколько стоит выезд мастера?</summary><p>Цена зависит от района, типа техники и условий конкретного исполнителя. Уточните стоимость диагностики и выезда до начала работ.</p></details><details><summary>Можно ли вызвать мастера сегодня?</summary><p>Оставьте заявку с удобным временем. Возможность визита подтверждает мастер после разговора.</p></details><details><summary>Что указать в заявке?</summary><p>Марку техники, симптомы неисправности и район. Фото шильдика или кода ошибки помогут быстрее определить задачу.</p></details><details><summary>Кто отвечает за качество ремонта?</summary><p>Условия, гарантию и стоимость согласуйте напрямую с исполнителем до начала ремонта. Сайт помогает найти подходящий контакт.</p></details></div></section>
     </main>
-    <footer><div class="shell footer-inner"><a class="brand" href="#top"><span class="brand-mark">М</span><span><strong>мастер</strong><em>дом</em><small>ТЮМЕНЬ</small></span></a><span>Ремонт бытовой техники с заботой о вашем времени</span><div><a href="#">Политика конфиденциальности</a><a href="#">Контакты</a></div></div></footer>
+    <footer><div class="shell footer-inner"><a class="brand" href="#top"><span class="brand-mark">М</span><span><strong>мастер</strong><em>дом</em><small>ТЮМЕНЬ</small></span></a><span>Каталог специалистов по ремонту бытовой техники</span><div><a href="#privacy" data-open-privacy>Политика конфиденциальности</a><a href="tel:+73452660202">Позвонить</a></div></div></footer>
 
     <div class="modal-backdrop" id="loginModal"><div class="modal login-modal"><button class="modal-close" data-close="loginModal">×</button><div class="modal-kicker">ДОСТУП ДЛЯ АДМИНИСТРАТОРА</div><h3>Войти в редактор</h3><p>Редактируйте карточки мастеров прямо на сайте.</p><form id="loginForm"><label>Пароль<input id="adminPassword" type="password" placeholder="Введите пароль" required /></label><button class="button primary full" type="submit">Открыть редактор</button><small>Демо-пароль: <b>admin123</b></small><div class="form-error" id="loginError">Неверный пароль</div></form></div></div>
     <div class="modal-backdrop" id="editorModal"><div class="modal editor-modal"><button class="modal-close" data-close="editorModal">×</button><div class="modal-kicker">КАРТОЧКА МАСТЕРА</div><h3 id="editorTitle">Редактировать карточку</h3><form id="cardForm"><input type="hidden" name="id" /><div class="form-grid"><label>Имя и фамилия<input name="name" required /></label><label>Район<input name="district" required /></label><label>Специализация<select name="service"><option value="washers">Стиральные машины</option><option value="fridges">Холодильники</option><option value="both">Стиральные машины и холодильники</option></select></label><label>Рейтинг<input name="rating" type="number" min="1" max="5" step="0.1" required /></label><label>Цена от, ₽<input name="price" type="number" min="0" required /></label><label>Стаж, лет<input name="experience" type="number" min="0" required /></label><label class="wide">Описание<input name="description" required /></label><label class="wide">URL фото<input name="image" placeholder="https://..." /></label></div><div class="modal-actions"><button type="button" class="button ghost" data-close="editorModal">Отмена</button><button class="button primary" type="submit">Сохранить карточку</button></div></form></div></div>
+    <div class="modal-backdrop" id="privacy"><div class="modal privacy-modal"><button class="modal-close" data-close="privacy">×</button><div class="modal-kicker">ДОКУМЕНТ</div><h3>Политика конфиденциальности</h3><p>Мы используем имя и номер телефона только для обработки заявки и связи по вопросу ремонта. Данные не публикуются и не используются для рассылок без отдельного согласия.</p><p>Оставляя заявку, вы подтверждаете согласие на обработку указанных данных. Для удаления данных напишите владельцу сайта по телефону, указанному в разделе контактов.</p><button class="button primary full" data-close="privacy">Понятно</button></div></div>
+    <div class="mobile-cta"><a href="tel:+73452660202">Позвонить</a><a href="#request">Оставить заявку</a></div>
     <div class="toast" id="toast"></div>
     <script src="app.js"></script>
   </body>
